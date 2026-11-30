@@ -139,7 +139,7 @@ const actualizarProducto = async(req, res) => {
 
     //¿Y si el ID no existe?
     const [existe] = await pool.execute('SELECT id FROM productos WHERE id = ?', [id])
-    if (existe === 0){
+    if (existe.length === 0){
       return res.status(404).json({
         ok: false,
         message: 'El ID no existe'
